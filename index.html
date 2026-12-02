@@ -1,0 +1,246 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Grammar Practice 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Outfit:wght@600;800&display=swap">
+<style>
+/* Layout: one centered reading column, two tabs, questions as a quiet list */
+:root{--bg:#f4f5f2;--card:#ffffff;--ink:#1d2421;--muted:#5b6661;--line:#dde2de;--accent:#2e6a57;--accent-ink:#ffffff;--soft:#e6efeb;--good:#1d7a48;--good-bg:#e3f3e9;--bad:#b3261e;--bad-bg:#fbe8e6;--hl:#fff1bf;
+--display:"Outfit",system-ui,sans-serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131816;--card:#1b2220;--ink:#e6ebe8;--muted:#9fb0a8;--line:#2e3834;--accent:#7cc7ad;--accent-ink:#0d1714;--soft:#20302a;--good:#74d39d;--good-bg:#173224;--bad:#ff8a80;--bad-bg:#3a1d1b;--hl:#4a4224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131816;--card:#1b2220;--ink:#e6ebe8;--muted:#9fb0a8;--line:#2e3834;--accent:#7cc7ad;--accent-ink:#0d1714;--soft:#20302a;--good:#74d39d;--good-bg:#173224;--bad:#ff8a80;--bad-bg:#3a1d1b;--hl:#4a4224;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font:800 clamp(1.6rem,4vw,2.1rem)/1.15 var(--display);margin:4px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-top:6px}
+.tabs button{font:600 1rem var(--body);background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font:600 1.3rem var(--display);margin:30px 0 10px;text-wrap:balance}
+h2:first-child{margin-top:0}
+h3{font:600 1.02rem var(--body);margin:18px 0 6px}
+p,li{max-width:68ch}
+ul{padding-left:1.2em;margin:6px 0}
+.ex{color:var(--muted)}
+.ex b{color:var(--ink);font-weight:600}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 3px}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:none}
+.letter{font:800 1.05rem var(--display);color:var(--accent);width:44px}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0;max-width:68ch}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.qt{font-weight:600;margin-bottom:8px}
+.qt .n{color:var(--accent);font-family:var(--display);margin-right:6px}
+.quote{display:block;font-weight:400;font-style:italic;color:var(--muted);margin-top:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer}
+.opt input{margin-top:6px;accent-color:var(--accent);flex:none}
+.opt .l{font-weight:700;min-width:1.2em}
+.done .opt{cursor:default}
+.opt.good{background:var(--good-bg);border-color:var(--good)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb{display:none;margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--soft);font-size:.95rem}
+.done .fb{display:block}
+.fb .v{font-weight:700;margin-right:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btn{font:700 1rem var(--body);padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.warn{color:var(--bad);min-height:1.3em;margin:8px 0 0}
+.score{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.score.on{display:block}
+.score b{font:800 1.6rem var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:.85rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filters button{font:600 .88rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Grammar Practice 1</div>
+  <h1>Sentence types, OSASCOMP, reported speech &amp; parallelism</h1>
+  <p class="lead">Read the review first, then answer all 50 questions. Answers and explanations appear only after you press <b>Check answers</b>.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1">1 · Grammar review</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2">2 · Practice questions</button>
+  </div>
+
+  <section id="p1" role="tabpanel" aria-labelledby="t1">
+    <h2>1. Sentence types</h2>
+    <p>There are four main sentence types, based on how many <b>independent clauses</b> (complete ideas) and <b>dependent clauses</b> they contain.</p>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>Structure</th><th>Example</th></tr>
+      <tr><td><b>Simple</b></td><td>1 independent clause</td><td>The students studied English.</td></tr>
+      <tr><td><b>Compound</b></td><td>2+ independent clauses, joined by a FANBOYS conjunction (For, And, Nor, But, Or, Yet, So)</td><td>The students studied, <mark>and</mark> the teacher checked their work.</td></tr>
+      <tr><td><b>Complex</b></td><td>1 independent + 1+ dependent clause (because, although, when, while, if, since…)</td><td>The students studied <mark>because</mark> they had an examination.</td></tr>
+      <tr><td><b>Compound-complex</b></td><td>2+ independent + 1+ dependent clause</td><td><mark>Although</mark> it was raining, we went outside, <mark>and</mark> we played football.</td></tr>
+    </table></div>
+    <div class="note"><b>Watch out:</b> a phrase is not a clause. "after class", "before dinner", "near the intersection" have no subject + verb, so <i>I called my friend after class</i> is still a <b>simple</b> sentence. But "after <u>the meeting ended</u>" has a subject + verb, so it is a dependent clause.</div>
+
+    <h2>2. OSASCOMP (adjective order)</h2>
+    <p>When several adjectives come before a noun, they usually follow this order:</p>
+    <div class="tw"><table>
+      <tr><th class="letter">Order</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td class="letter">O</td><td>Opinion</td><td>beautiful, lovely, cute, expensive, comfortable</td></tr>
+      <tr><td class="letter">S</td><td>Size</td><td>small, large, little, long</td></tr>
+      <tr><td class="letter">A</td><td>Age</td><td>old, new, modern</td></tr>
+      <tr><td class="letter">S</td><td>Shape</td><td>round, square</td></tr>
+      <tr><td class="letter">C</td><td>Color</td><td>red, black, white</td></tr>
+      <tr><td class="letter">O</td><td>Origin</td><td>Japanese, Italian</td></tr>
+      <tr><td class="letter">M</td><td>Material</td><td>wooden, leather, cotton, gold, brick, metal</td></tr>
+      <tr><td class="letter">P</td><td>Purpose</td><td>cooking (pot), sleeping (bag)</td></tr>
+    </table></div>
+    <p class="ex"><span class="ok">✓</span> <b>A beautiful small old wooden box.</b> &nbsp; <span class="no">✗</span> A wooden old beautiful small box.</p>
+    <p>Not every noun needs all eight categories; just keep the ones you use in this order.</p>
+
+    <h2>3. Reported speech</h2>
+    <p><b>Direct speech</b> repeats the exact words in quotation marks: <i>She said, "I am tired."</i><br><b>Indirect speech</b> reports the message without quotation marks, so pronouns, tenses and time words may change: <i>She said that she was tired.</i></p>
+    <h3>Rule for this practice</h3>
+    <ul>
+      <li>Reporting verb in the <b>present</b> (<i>says</i>) → <b>keep</b> the original tense: <i>He says, "I am busy."</i> → He says that he <mark>is</mark> busy.</li>
+      <li>Reporting verb in the <b>past</b> (<i>said</i>) → <b>shift the tense back</b> (backshift): <i>He said, "I am busy."</i> → He said that he <mark>was</mark> busy.</li>
+      <li>Exception: a <b>universal truth</b> keeps the present tense: The teacher said that the Earth <mark>revolves</mark> around the Sun.</li>
+      <li>Do not change the reporting verb itself: if the sentence says <i>says</i>, report with <i>says</i>; if it says <i>said</i>, report with <i>said</i>.</li>
+    </ul>
+    <h3>Common tense changes (after "said")</h3>
+    <div class="tw"><table>
+      <tr><th>Direct speech</th><th>Indirect speech</th></tr>
+      <tr><td>Simple present: "I work"</td><td>Simple past: he worked</td></tr>
+      <tr><td>Present continuous: "I am studying"</td><td>Past continuous: he was studying</td></tr>
+      <tr><td>Simple past: "I finished"</td><td>Past perfect: he had finished</td></tr>
+      <tr><td>Present perfect: "I have finished"</td><td>Past perfect: he had finished</td></tr>
+      <tr><td>will / can / may</td><td>would / could / might</td></tr>
+      <tr><td>must</td><td>had to</td></tr>
+      <tr><td>should, could, would, might</td><td>no change</td></tr>
+      <tr><td>don't / doesn't + verb</td><td>didn't + base verb</td></tr>
+    </table></div>
+    <h3>Other changes</h3>
+    <ul>
+      <li><b>Pronouns</b> follow the reporter's point of view: Anna said, "I will call <u>you</u>" → Anna said that <u>she</u> would call <u>me</u>.</li>
+      <li><b>Time and place</b>: tomorrow → the next day; here → there; today → that day.</li>
+      <li>After a modal, always use the <b>base verb</b>: could swim, had to practice, should wear (never *should wore*).</li>
+    </ul>
+
+    <h2>4. Parallelism</h2>
+    <p>Items in a list (or connected ideas) should have the <b>same grammatical form</b>. It makes sentences clear and balanced.</p>
+    <div class="tw"><table>
+      <tr><th>Form</th><th>✓ Parallel</th><th>✗ Not parallel</th></tr>
+      <tr><td>-ing forms</td><td>She enjoys reading, swimming, and cycling.</td><td>…reading, swimming, and <u>to cycle</u>.</td></tr>
+      <tr><td>Infinitives</td><td>He wants to study, to work, and to travel.</td><td>…to study, <u>working</u>, and to travel.</td></tr>
+      <tr><td>Adjectives</td><td>She is intelligent, creative, and hardworking.</td><td>…creative, and <u>works hard</u>.</td></tr>
+      <tr><td>Nouns</td><td>The job requires patience, creativity, and responsibility.</td><td>…creativity, and <u>being responsible</u>.</td></tr>
+    </table></div>
+    <div class="note"><b>Shared "to":</b> with infinitives you may write "to" once and share it: <i>to write, speak, and read</i> is parallel, just like <i>to write, to speak, and to read</i>. Mixing the two patterns with an -ing form (<i>to write, to speak, and reading</i>) is not.</div>
+    <div class="bar"><button class="btn primary" id="goQ">Start the practice questions →</button></div>
+  </section>
+
+  <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="score" id="score"></div>
+    <div class="filters" id="filters" hidden></div>
+    <div id="qs"></div>
+    <p class="warn" id="warn"></p>
+    <div class="bar">
+      <button class="btn primary" id="check">Check answers</button>
+      <button class="btn" id="reset">Clear and try again</button>
+    </div>
+  </section>
+</div>
+
+<script>
+// [question, quote-or-"", [A,B,C,D], correct index, topic, explanation]
+const Q=[
+["Which sentence follows the correct adjective order?","",["She bought a wooden beautiful small box.","She bought a beautiful small wooden box.","She bought a small wooden beautiful box.","She bought a wooden small beautiful box."],1,"OSASCOMP","Opinion (beautiful) → Size (small) → Material (wooden)."],
+["Which sentence is a compound sentence?","",["Because it was raining, we stayed inside.","The students studied for the examination.","The students studied, and the teacher checked their work.","Although it was late, they continued working."],2,"Sentence types","Two independent clauses joined by \"and\". A and D are complex (because/although); B is simple."],
+["Choose the correct indirect speech:","Maya said, \"I am tired.\"",["Maya said that she is tired.","Maya said that I was tired.","Maya said that she has tired.","Maya said that she was tired."],3,"Reported speech","After \"said\", am → was, and I → she. A does not backshift; B keeps the wrong pronoun; C changes the meaning."],
+["Which sentence uses correct parallelism?","",["He enjoys reading, swimming, and cycling.","He enjoys reading, to swim, and cycling.","He enjoys to read, swimming, and to cycle.","He enjoys reading, swimming, and to cycle."],0,"Parallelism","All three items are -ing forms. The others mix -ing forms with infinitives."],
+["Which sentence is a simple sentence?","",["I wanted to go, but I was busy.","Because I was busy, I stayed home.","I stayed home yesterday.","I stayed home because I was tired."],2,"Sentence types","One subject + verb (I stayed) and no other clause. A is compound; B and D are complex."],
+["Choose the correct adjective order.","",["They live in a brick large old house.","They live in an old large brick house.","They live in a large brick old house.","They live in a large old brick house."],3,"OSASCOMP","Size (large) → Age (old) → Material (brick)."],
+["Which sentence is a complex sentence?","",["The sun was shining, and the birds were singing.","I went to bed because I was tired.","My brother plays football every weekend.","She cooked dinner, but he washed the dishes."],1,"Sentence types","Independent clause + dependent clause starting with \"because\". A and D are compound; C is simple."],
+["Choose the correct reported speech:","Tom says, \"I like this movie.\"",["Tom says that he likes this movie.","Tom says that I liked this movie.","Tom said that he likes this movie.","Tom says that he liking this movie."],0,"Reported speech","The reporting verb is present (\"says\"), so the tense stays: like → likes, I → he. C wrongly changes \"says\" to \"said\"."],
+["Which sentence is a compound-complex sentence?","",["I was hungry, so I made a sandwich.","Although it was cold, we went outside.","I made a sandwich because I was hungry.","Although it was cold, we went outside, and we stayed for an hour."],3,"Sentence types","One dependent clause (Although it was cold) + two independent clauses joined by \"and\"."],
+["Choose the sentence with correct parallelism.","",["She is responsible, hardworking, and kindness.","She is responsible, hardworking, and kind.","She is responsibility, hardworking, and kind.","She is responsible, works hard, and kind."],1,"Parallelism","All three items are adjectives. \"Kindness\" and \"responsibility\" are nouns; \"works hard\" is a verb phrase."],
+["Which sentence is a simple sentence?","",["The children played in the park.","The children played while their parents watched.","The children played, and their parents watched.","While their parents watched, the children played."],0,"Sentence types","One clause; \"in the park\" is only a phrase. B and D are complex; C is compound."],
+["Choose the correct indirect speech:","Anna said, \"I will call you tomorrow.\"",["Anna said that she will call me tomorrow.","Anna said that I would call her the next day.","Anna said that she would call me the next day.","Anna says that she would call me tomorrow."],2,"Reported speech","will → would, I → she, you → me, tomorrow → the next day. D wrongly changes \"said\" to \"says\"."],
+["Which sentence follows the correct adjective order?","",["He bought a leather black expensive jacket.","He bought an expensive black leather jacket.","He bought a black expensive leather jacket.","He bought an expensive leather black jacket."],1,"OSASCOMP","Opinion (expensive) → Color (black) → Material (leather)."],
+["Which sentence is a compound sentence?","",["After the meeting ended, we went home.","We went home because the meeting ended.","The meeting ended, and everyone went home.","When the meeting ended, everyone left."],2,"Sentence types","Two independent clauses joined by \"and\". \"After / because / when + clause\" make the others complex."],
+["Choose the correct sentence using parallelism.","",["The course teaches students to write, speaking, and reading.","The course teaches students writing, speaking, and to read.","The course teaches students to write, to speak, and reading.","The course teaches students to write, speak, and read."],3,"Parallelism","All infinitives sharing one \"to\" (to write, speak, and read). The others mix infinitives and -ing forms."],
+["Which sentence is a complex sentence?","",["The baby cried because she was hungry.","The baby cried, and her mother picked her up.","The baby cried loudly.","The baby was hungry, so she cried."],0,"Sentence types","Independent clause + \"because\" clause. B and D are compound (and, so); C is simple."],
+["Choose the correct indirect speech:","The teacher said, \"The Earth revolves around the Sun.\"",["The teacher said that the Earth will revolve around the Sun.","The teacher said that the Earth revolves around the Sun.","The teacher says that the Earth revolved around the Sun.","The teacher said that the Earth is revolving around the Sun."],1,"Reported speech","A universal truth keeps the simple present. A changes the meaning to the future; C changes the reporting verb; D uses the continuous for a permanent fact."],
+["Which sentence is a compound-complex sentence?","",["I stayed home because I was sick.","I was sick, so I stayed home.","Because I was sick, I stayed home, and my sister brought me food.","My sister brought me food yesterday."],2,"Sentence types","Dependent clause (Because I was sick) + two independent clauses joined by \"and\"."],
+["Choose the correct adjective order.","",["She adopted a cute little brown puppy.","She adopted a brown cute little puppy.","She adopted a little brown cute puppy.","She adopted a cute brown little puppy."],0,"OSASCOMP","Opinion (cute) → Size (little) → Color (brown)."],
+["Which sentence uses correct parallelism?","",["My goals are learning English, to get a job, and traveling.","My goals are to learn English, getting a job, and to travel.","My goals are to learn English, to get a job, and traveling.","My goals are to learn English, to get a job, and to travel."],3,"Parallelism","All three goals are infinitives (to learn, to get, to travel)."],
+["Which sentence is a simple sentence?","",["Although he was tired, he finished the task.","He finished the task, and he submitted it.","He finished the task before dinner.","He finished the task because he had a deadline."],2,"Sentence types","\"Before dinner\" is a phrase (no subject + verb), so there is only one clause."],
+["Choose the correct reported speech:","Lisa says, \"I work at a hospital.\"",["Lisa says that she works at a hospital.","Lisa said that she worked at a hospital.","Lisa says that I work at a hospital.","Lisa says that she working at a hospital."],0,"Reported speech","Present reporting verb (\"says\") → no tense change; I → she. B changes \"says\" to \"said\"."],
+["Which sentence is a compound sentence?","",["The shop was closed because it was late.","The shop was closed, so we went home.","When we arrived, the shop was closed.","The shop near my house was closed."],1,"Sentence types","Two independent clauses joined by \"so\". A and C are complex; D is simple."],
+["Choose the correct adjective order.","",["He found a metal round small object.","He found a small metal round object.","He found a round metal small object.","He found a small round metal object."],3,"OSASCOMP","Size (small) → Shape (round) → Material (metal)."],
+["Which sentence is a complex sentence?","",["The students worked together, and they finished early.","The students finished early.","The students worked together because the task was difficult.","The task was difficult, so they worked together."],2,"Sentence types","Independent clause + \"because\" clause. A and D are compound; B is simple."],
+["Choose the correct indirect speech:","David said, \"I have finished my homework.\"",["David said that he has finished his homework.","David said that he had finished his homework.","David said that I had finished my homework.","David says that he had finished his homework."],1,"Reported speech","After \"said\", present perfect (have finished) → past perfect (had finished); my → his."],
+["Which sentence uses correct parallelism?","",["The manager asked us to arrive early, work carefully, and communicate clearly.","The manager asked us to arrive early, working carefully, and communicate clearly.","The manager asked us arriving early, to work carefully, and communicating clearly.","The manager asked us to arrive early, careful work, and communicate clearly."],0,"Parallelism","Three base verbs sharing one \"to\": to arrive, work, communicate. \"Working\" and \"careful work\" break the pattern."],
+["Which sentence is a compound-complex sentence?","",["The students studied because the test was difficult.","The students studied, and the teacher prepared the test.","The students studied for the test yesterday.","The students studied because the test was difficult, and their teacher gave them extra exercises."],3,"Sentence types","Two independent clauses (joined by \"and\") + one \"because\" clause."],
+["Which sentence is a simple sentence?","",["I called my friend after class.","I called my friend, and she answered.","When class ended, I called my friend.","I called my friend because I needed help."],0,"Sentence types","\"After class\" is a phrase. In C, \"When class ended\" has a subject + verb, so it is a clause."],
+["Choose the correct adjective order.","",["They bought a cotton lovely white dress.","They bought a white lovely cotton dress.","They bought a lovely white cotton dress.","They bought a lovely cotton white dress."],2,"OSASCOMP","Opinion (lovely) → Color (white) → Material (cotton)."],
+["Choose the correct reported speech:","Mark said, \"I can swim.\"",["Mark said that he can swim.","Mark said that he could swim.","Mark said that I could swim.","Mark says that he could swim."],1,"Reported speech","After \"said\", can → could; I → he. A does not backshift; D changes the reporting verb."],
+["Which sentence is a compound sentence?","",["Although she was nervous, she gave a speech.","She gave a speech while her friends watched.","She was nervous before the speech.","She was nervous, but she gave a speech."],3,"Sentence types","Two independent clauses joined by \"but\". A and B are complex; C is simple."],
+["Which sentence uses correct parallelism?","",["The job requires patience, creativity, and being responsible.","The job requires being patient, creativity, and responsibility.","The job requires patience, creativity, and responsibility.","The job requires patience, being creative, and responsible."],2,"Parallelism","All three items are nouns. The others mix nouns with -ing phrases or adjectives."],
+["Which sentence is a complex sentence?","",["We cancelled the picnic because it was raining.","It was raining, so we cancelled the picnic.","We cancelled the picnic yesterday.","It was raining, and we stayed inside."],0,"Sentence types","Independent clause + \"because\" clause. B and D are compound; C is simple."],
+["Which sentence is a compound-complex sentence?","",["When the rain stopped, the children went outside.","The rain stopped, and the children went outside.","The children played outside after the rain stopped.","When the rain stopped, the children went outside, and their parents joined them."],3,"Sentence types","\"When\" clause + two independent clauses joined by \"and\". A and C are complex; B is compound."],
+["Choose the correct indirect speech:","The coach said, \"You must practice every day.\"",["The coach said that we must practiced every day.","The coach said that we had to practice every day.","The coach says that we had to practiced every day.","The coach said that we have to practiced every day."],1,"Reported speech","After \"said\", must → had to, followed by the base verb (practice). The others add -ed after a modal or change the reporting verb."],
+["Which sentence follows the correct adjective order?","",["She wore a gold beautiful long necklace.","She wore a long gold beautiful necklace.","She wore a beautiful long gold necklace.","She wore a beautiful gold long necklace."],2,"OSASCOMP","Opinion (beautiful) → Size (long) → Material (gold)."],
+["Which sentence is a simple sentence?","",["The teacher explained the lesson clearly.","The teacher explained the lesson, and students took notes.","When the teacher explained the lesson, students listened.","The teacher explained the lesson because students were confused."],0,"Sentence types","One clause only. B is compound; C and D are complex."],
+["Choose the correct reported speech:","Peter says, \"I am studying English.\"",["Peter says that I am studying English.","Peter said that he was studying English.","Peter says that he studied English.","Peter says that he is studying English."],3,"Reported speech","Present reporting verb (\"says\") → keep the present continuous; I → he."],
+["Which sentence uses correct parallelism?","",["She prefers cooking, to bake, and gardening.","She prefers cooking, baking, and gardening.","She prefers to cook, baking, and to garden.","She prefers cook, bake, and gardening."],1,"Parallelism","All three items are -ing forms."],
+["Which sentence is a compound-complex sentence?","",["Although I was tired, I finished my work, and I submitted it.","I was tired, but I finished my work.","I finished my work because I had a deadline.","I finished my work before midnight."],0,"Sentence types","\"Although\" clause + two independent clauses joined by \"and\"."],
+["Which sentence is a complex sentence?","",["The train arrived, and the passengers got off.","The train arrived late.","The passengers got off when the train arrived.","The train was late, so the passengers waited."],2,"Sentence types","Independent clause + \"when\" clause. A and D are compound; B is simple."],
+["Choose the correct adjective order.","",["He lives in a modern comfortable large apartment.","He lives in a comfortable modern large apartment.","He lives in a large modern comfortable apartment.","He lives in a comfortable large modern apartment."],3,"OSASCOMP","Opinion (comfortable) → Size (large) → Age (modern)."],
+["Which sentence is a compound sentence?","",["Since the weather was sunny, we went swimming.","The weather was sunny, so we went swimming.","We went swimming on Sunday.","We went swimming when the weather improved."],1,"Sentence types","Two independent clauses joined by \"so\". \"Since\" and \"when\" make A and D complex."],
+["Choose the correct indirect speech:","Sarah said, \"I don't understand the question.\"",["Sarah said that she doesn't understood the question.","Sarah said that I didn't understand the question.","Sarah said that she didn't understand the question.","Sarah says that she didn't understood the question."],2,"Reported speech","don't understand → didn't understand (base verb after didn't); I → she."],
+["Which sentence uses correct parallelism?","",["He is good at solving problems, making decisions, and managing teams.","He is good at solving problems, to make decisions, and managing teams.","He is good at solve problems, making decisions, and to manage teams.","He is good at solving problems, decision-making, and to manage teams."],0,"Parallelism","Three -ing phrases with the same pattern (verb-ing + object). The others mix forms."],
+["Which sentence is a simple sentence?","",["Because the road was wet, the driver slowed down.","The road was wet, so the driver slowed down.","The driver slowed down when the road became wet.","The driver slowed down near the intersection."],3,"Sentence types","\"Near the intersection\" is a phrase, so there is only one clause."],
+["Which sentence is a compound-complex sentence?","",["The students were tired because they had studied all night.","Although the students were tired, they continued studying, and their teacher encouraged them.","The students were tired, but they continued studying.","The students continued studying after class."],1,"Sentence types","\"Although\" clause + two independent clauses joined by \"and\"."],
+["Choose the correct adjective order.","",["She bought an Italian beautiful old painting.","She bought an old Italian beautiful painting.","She bought a beautiful old Italian painting.","She bought a beautiful Italian old painting."],2,"OSASCOMP","Opinion (beautiful) → Age (old) → Origin (Italian)."],
+["Choose the correct reported speech:","The principal said, \"Students should wear their uniforms.\"",["The principal said that students should wear their uniforms.","The principal said that students should wore their uniforms.","The principal says that students should wore their uniforms.","The principal said that students wearing their uniforms."],0,"Reported speech","\"Should\" does not change in reported speech, and it is followed by the base verb (wear)."]
+];
+const L="ABCD", KEY="gp1-answers";
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+function render(){
+  $("qs").innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}" data-topic="${q[4]}"><div class="qt"><span class="n">${i+1}.</span>${esc(q[0])}${q[1]?`<span class="quote">${esc(q[1])}</span>`:""}</div>`+
+    q[2].map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}" ${saved[i]==j?"checked":""}><span class="l">${L[j]}.</span><span>${esc(o)}</span></label>`).join("")+
+    `<div class="fb"></div></div>`).join("");
+}
+render();
+document.addEventListener("change",e=>{if(e.target.name&&e.target.name[0]==="r"){saved[e.target.name.slice(1)]=+e.target.value;store();}});
+function tab(n){[1,2].forEach(k=>{$("t"+k).setAttribute("aria-selected",k===n);$("p"+k).hidden=k!==n;});window.scrollTo({top:0});}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("goQ").onclick=()=>tab(2);
+let warned=false;
+$("check").onclick=()=>{
+  const un=Q.filter((q,i)=>!document.querySelector(`input[name=r${i}]:checked`)).length;
+  if(un&&!warned){$("warn").textContent=`${un} question(s) unanswered. Press Check answers again to see your results anyway.`;warned=true;return;}
+  $("warn").textContent="";warned=false;
+  let right=0;const per={};
+  Q.forEach((q,i)=>{const box=$("q"+i),sel=box.querySelector("input:checked"),pick=sel?+sel.value:-1,ok=pick===q[3];
+    per[q[4]]=per[q[4]]||[0,0];per[q[4]][1]++;if(ok){right++;per[q[4]][0]++;}
+    box.classList.add("done");box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    box.querySelectorAll(".opt").forEach((l,j)=>{l.classList.remove("good","bad");if(j===q[3])l.classList.add("good");else if(j===pick)l.classList.add("bad");});
+    box.dataset.res=ok?"right":"wrong";
+    box.querySelector(".fb").innerHTML=`<span class="v ${ok?"ok":"no"}">${ok?"✓ Correct.":pick<0?"No answer.":"✗ Not quite."}</span>Answer: <b>${L[q[3]]}</b>. ${esc(q[5])}`;});
+  $("score").innerHTML=`<b>${right} / ${Q.length}</b> &nbsp;correct<div class="chips">${Object.entries(per).map(([t,v])=>`<span>${t}: ${v[0]}/${v[1]}</span>`).join("")}</div>`;
+  $("score").classList.add("on");
+  $("filters").hidden=false;$("filters").innerHTML=["All","Wrong only"].map((t,k)=>`<button aria-pressed="${k===0}" data-f="${k}">${t}</button>`).join("");
+  $("check").disabled=true;window.scrollTo({top:0,behavior:"smooth"});
+};
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("filters").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(".q").forEach(q=>q.hidden=b.dataset.f==="1"&&q.dataset.res==="right");});
+$("reset").onclick=()=>{saved={};store();render();$("score").classList.remove("on");$("filters").hidden=true;$("check").disabled=false;$("warn").textContent="";warned=false;window.scrollTo({top:0});};
+</script>
+
+</body></html>
